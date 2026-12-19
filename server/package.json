@@ -1,0 +1,16 @@
+{
+  "name": "intrusion-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Serveur Intrusion (kitsune.ovh) — Node + Postgres",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.0",
+    "pg": "^8.11.0"
+  }
+}

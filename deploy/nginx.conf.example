@@ -1,0 +1,43 @@
+# Bloc server nginx pour intrusion — à copier dans /etc/nginx/sites-available/ puis lien dans sites-enabled.
+# Remplacer jeu.example.com et /chemin/vers/twinoid-intrusion par vos valeurs.
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name jeu.example.com;
+    root /chemin/vers/twinoid-intrusion/web;
+    index index.html;
+
+    ssl_certificate     /etc/letsencrypt/live/jeu.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/jeu.example.com/privkey.pem;
+
+    # API -> backend Node (le / final retire le préfixe /api/)
+    location /api/ {
+        proxy_pass http://127.0.0.1:4001/;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 1m;           # envoi d'avatar (512 Ko max)
+    }
+
+    # Avatars (AVATAR_DIR / AVATAR_URL dans server/.env)
+    location /avatars/ {
+        alias /chemin/vers/avatars/;
+    }
+
+    # URL propres : /page.html redirige vers /page, /page sert page.html
+    location ~ ^/(.+)\.html$ {
+        if ($request_uri ~ ^/index\.html) { return 301 /; }
+        if ($request_uri ~ \.html(?:\?|$)) { return 301 /$1$is_args$args; }
+        add_header Cache-Control "no-cache, must-revalidate";
+    }
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+}
+
+server {
+    listen 80;
+    server_name jeu.example.com;
+    return 301 https://$host$request_uri;
+}

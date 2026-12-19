@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intrusion — Classement</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/intrusion-a8df8f00.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="int-page">
+  <header id="int-header"></header>
+  <div class="int-window">
+    <div class="int-wtitle" id="int-wtitle"></div>
+    <div class="int-wbody" style="display:block">
+      <div id="rank-root"><p><span data-lang="fr">Chargement…</span><span data-lang="en">Loading…</span></p></div>
+    </div>
+  </div>
+  <footer id="int-footer">
+    <p>Intrusion — <span data-lang="fr">code originel</span><span data-lang="en">original code</span> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a> — <span data-lang="fr">portage par</span><span data-lang="en">port by</span> <a href="https://kitsune.ovh/">Kitsune</a></p>
+  </footer>
+</div>
+<script type="module">
+import { t } from './js-a8df8f00/tidbar.js';
+import { initChrome } from './js-a8df8f00/chrome.js';
+initChrome('rank', t('RANKING.PRG'));
+</script>
+<script type="module">
+import { t } from './js-a8df8f00/tidbar.js';
+import { api, esc, initHeader } from './js-a8df8f00/site.js';
+initHeader();
+const root = document.getElementById('rank-root');
+
+// L'avatar est commun aux trois jeux (users.avatar) ; il n'a pas encore
+// d'interface de réglage : une URL absolue est prise telle quelle, un nom simple
+// est cherché dans img/site/avatars/, et sinon on retombe sur la carte d'agent.
+function avatarUrl(a) {
+  if (!a) return 'img/site/icons/avatar_default.png';
+  return /^(https?:)?\/|^data:/.test(a) ? a : 'img/site/avatars/' + a;
+}
+const nb = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+
+initHeader().then(async (me) => {
+  const r = await api('/ranking');
+  if (!r || !r.players) { root.innerHTML = `<div class="int-panel int-frame"><p>${t('Erreur.')}</p></div>`; return; }
+  const mine = me && me.login;
+  let html = `<div class="int-panel int-frame"><h2>${t('Meilleurs agents')}</h2><ol class="rk-list">`;
+  for (const p of r.players) {
+    html += `<li class="rk-row${p.login === mine ? ' me' : ''}">
+      <span class="rk-pos">${p.rank}</span>
+      <img class="rk-ava" src="${esc(avatarUrl(p.avatar))}" width="48" height="48" alt=""
+           onerror="this.src='img/site/icons/avatar_default.png'">
+      <span class="rk-name">${esc(p.login)}</span>
+      <span class="rk-score">${nb(p.score)} <small>pts</small></span>
+      <span class="rk-sub">${t('Niveau')} ${p.gl} · ${t(p.missions > 1 ? '%1 missions' : '%1 mission', p.missions)}
+        · ${t((p.crashed || 0) > 1 ? '%1 crashés' : '%1 crashé', nb(p.crashed || 0))}
+        · ${t((p.corrupted || 0) > 1 ? '%1 corrompus' : '%1 corrompu', nb(p.corrupted || 0))}
+        · ${nb(p.viruses || 0)} virus · ${nb(p.money)} ¢</span>
+    </li>`;
+  }
+  html += '</ol></div>';
+  root.innerHTML = html;
+}).catch((e) => {
+  console.error(e);
+  root.innerHTML = `<div class="int-panel int-frame"><p>${t("Impossible d'afficher le classement.")}</p></div>`;
+});
+</script>
+</body>
+</html>

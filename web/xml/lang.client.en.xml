@@ -1,0 +1,242 @@
+<lang>
+	<t id="LoadCounter">::n:: MB downloaded</t>
+
+	<t id="AntivirusLocked">This operation has been blocked by an anti-virus system.</t>
+	<t id="ConfigLocked">The system configuration files will not allow you to carry out this operation.</t>
+
+	<t id="Wait">Please wait.__Another program is currently launching.</t>
+	<t id="Disconnected">You have disconnected.</t>
+	<t id="SystemCrashed">Restart impossible.|Critical system error.|Contact your system administrator.|ERROR ... ERROR ... ER</t>
+	<t id="SystemCorrupted">Admin rights established.|All commands are now authorized.</t>
+	<t id="SystemSlowedDown">Note__All operations carried out on this system will be heavily affected by a Brake installed on the network. We apologize for any inconvenience, but continue working.||The Administrator.</t>
+	<t id="ScanResult">[::dir::] FOLDER SCAN__::res::__::sys::</t>
+	<t id="SystemFiles">::n:: system file(s)</t>
+	<t id="ControlFiles">::n:: control file(s)</t>
+	<t id="MissionComplete">Mission accomplished</t>
+	<t id="MissionTitle">Mission</t>
+	<t id="Corrupted">System corrupted</t>
+	<t id="Crashed">System crashed</t>
+	<t id="BigConnected">Connection established.</t>
+	<t id="BigDisconnected">Connection interrupted.</t>
+	<t id="BigEnd">Mission over, please wait...</t>
+	<t id="Fatal">A critical error has occured! Click on this message to finish the game.</t>
+	<t id="InvalidConfigFile">Your configuration file (.hackrc) contains errors! The following line could not be processed:</t>
+	<t id="LP_Logout">Connect to European Intrusion...</t>
+	<t id="ConnectingPopUp">Connecting to ::ip::...</t>
+
+	<!-- MENUS CONTEXTUELS -->
+	<t id="MenuCancel">CANCEL</t>
+	<t id="MenuLogout">End of mission</t>
+	<t id="MenuExtract">Extract data</t>
+	<t id="ButtonSwitchDeck">Change deck</t>
+	<t id="ButtonMyFiles">Files copied</t>
+
+	<!-- VIRUS ERROR MESSAGE -->
+	<t id="InvalidTarget">Impossible to execute command on the selected target.</t>
+	<t id="NoAntivirusInFolder">This folder contains no anti-virus systems.</t>
+	<t id="AlreadyDone">You cannot reapeat this action on the same target more than once.</t>
+	<t id="NeedFolder">You can only deploy this virus against a FOLDER.</t>
+	<t id="NeedFile">You can only deploy this virus against a FILE.</t>
+	<t id="NeedAV">You can only deploy this virus against a functioning anti-virus system.</t>
+	<t id="NeedInFolder">You can only deploy this virus when there are no ::ext:: files in the current folder.</t>
+	<t id="NotThisFolder">This is not the folder you are looking for. Re-read your mission briefing.</t>
+	<t id="NeedExt">You can only deploy this virus against a ::ext:: file.</t>
+	<t id="NoAV">You can only deploy this virus against an anti-virus system.</t>
+	<t id="NeedCombo">You have not accumulated any Combo Points.</t>
+	<t id="NeedShield">This file is protected by a SHIELD effect.</t>
+	<t id="UnknownType">This file cannot be identified (hidden), it is not possible to deploy a virus agains an unverified target.</t>
+	<t id="NoCharge">This virus cannot be used any more.</t>
+	<t id="OnlyOnce">You cannot deploy this virus against this file again.</t>
+	<t id="OnlyInRoot">You can only launch this virus at the ROOT of the current system.</t>
+	<t id="SystemLocked">Access to this system is blocked by a LOCK server: you must neutralise that server first.</t>
+	<t id="WouldKillYou">This action would put your terminal out of service!</t>
+	<t id="CantCopyCrypted">You can't copy a file that has been encrypted or masked.</t>
+	<t id="CantCopyPack">You can't copy a PACK file. To retrieve its contents, you must use an Extraction virus.</t>
+	<t id="CantCopyLog">A LOG file can't be copied with the COPY virus. Destroy it to gain a few precious seconds!</t>
+	<t id="Crypted">You can't launch this virus on a file that has been encrypted or masked.</t>
+	<t id="PackFound">One or more PACK files have been detected!</t>
+	<t id="PackNotFound">No PACK file.</t>
+	<t id="CoreProtected">This CORE file can't be affected because it is protected by one or more GUARDIAN files.</t>
+	<t id="NotInScoutMode">This action is impossible with a SCOUT chipset.</t>
+	<t id="DiskFull">You have no free slot left to copy a file (maximum: ::max::)!</t>
+	<t id="FileNotFound">Error: file not found.</t>
+	<t id="UnknownVirus">Unknown command or virus.</t>
+
+	<!-- Applications -->
+	<t id="MapAV">One or more anti-viruses have been detected in this folder!</t>
+	<t id="MapYouAreHere">You are currently in this folder.</t>
+	<t id="MapAVList">Anti-viruses detected:</t>
+	<t id="MapLocked">This folder is password-protected: its contents can't be scanned.</t>
+	<t id="OptMore">Increase</t>
+	<t id="OptLess">Decrease</t>
+	<t id="OptSensitivity">Mouse wheel sensitivity (scrolling):</t>
+	<t id="OptReset">Reset!</t>
+	<t id="OptSettings">Game options</t>
+	<t id="OptAbandon">Abort mission</t>
+	<t id="OptConfirm">CONFIRMER ?</t>
+	<t id="OptShortcuts">Deck keyboard shortcuts:</t>
+	<t id="OptCapture">Press the KEYBOARD KEY you want for this deck slot, or press ESC to cancel.</t>
+	<t id="OptSaved">The configuration has been saved on this computer.</t>
+
+	<!-- Fichiers -->
+	<t id="MaskedFile">The name and contents of this file are hidden by a ::v:: anti-virus.</t>
+	<t id="AskPass">Password required for ::f:::</t>
+	<t id="ExternalError">ERROR: this file is unreadable.</t>
+
+	<t id="YouAreDead">CRITICAL ERROR __Your terminal has taken too much damage! Emergency disconnection!</t>
+	<t id="TimeOut">Time's up!__The network administrator spotted you and cut off your connection!</t>
+	<t id="AlarmStatus">Alarm in ::n:: seconds!</t>
+	<t id="AlarmStop">Alarm stopped :)</t>
+	<t id="AlarmEnd">Alarm triggered!__The network administrator spotted you and cut off your connection!</t>
+	<t id="Useless">You don't need that right now.</t>
+	<t id="CantConnectWhenDead">Can't connect, your terminal is out of service :'(</t>
+	<t id="CantConnectWhenBusted">Access has been completely blocked by the network administrator!</t>
+	<t id="CantConnectWhenOOM">You have used up all of your terminal's resources.</t>
+	<t id="NotInRoot">This command can't be run in the first folder (root) of the system.</t>
+	<t id="CantGetOut">A GLUE anti-virus prevents you from leaving the current folder. Destroy it to be able to move.</t>
+	<t id="SystemIsCrashed">This system is no longer responding. You can't connect to it.</t>
+	<t id="CantReachNode">You can't connect to this system yet. Start by corrupting or crashing the systems in your way.</t>
+	<t id="OnlyOnFS">This command can only be run while you are connected to a system</t>
+	<t id="UnknownCommand">This command or program is unknown.</t>
+	<t id="NotEnoughMana">You don't have enough resource points to launch this virus!</t>
+	<t id="RebootBlocked">Rebooting this system is blocked by a SYSDEF anti-virus.</t>
+	<t id="Couveuse">This operation is blocked by an INCUBATOR anti-virus.</t>
+	<t id="CorruptBlocked">The corruption was blocked by a HARMONY anti-virus.</t>
+	<t id="Resisted">(resistance)</t>
+	<t id="Shielded">(absorbed ::n:: points)</t>
+	<t id="Immune">(immunity)</t>
+	<t id="CorruptResisted">(Anti-corruption)</t>
+	<t id="SpamResisted">(Anti-spam)</t>
+	<t id="OverResisted">(Anti-overwrite)</t>
+	<t id="EntranceName">Network entry point (click it to end your mission).</t>
+	<t id="ManaCost">Resource cost: ::n::</t>
+	<t id="ChargeRemaining">::n:: charge(s) remaining</t>
+	<t id="LoginFailed">Access denied, incorrect password.</t>
+	<t id="LoginSuccess">Access granted.</t>
+	<t id="NodeShielded">This system is protected by a LOCK server.</t>
+	<t id="NodeCrashed">This system is out of service.</t>
+	<t id="HiddenNode">Unknown system name...</t>
+	<t id="NodeAuth">You have hacked this system :)</t>
+	<t id="CantExtractThat">This is not a PACK file.</t>
+	<t id="RemainingFurtivity">Stealth actions remaining: ::n::.</t>
+	<t id="RemainingMoveFurtivity">Stealth moves remaining: ::n::.</t>
+	<t id="RevengeEffect">The ::av:: anti-virus suffered the backlash of the ::v:: effect (::p:: damage inflicted)!</t>
+	<t id="EncodingTooStrong">The encoding of this file (level ::n::) is too complex to be broken by this virus!</t>
+
+	<!-- ANTI-VIRUS -->
+	<t id="AntivirusBlocked">[::av::] Anti-virus blocked!</t>
+	<t id="AntivirusDodged">[::av::] Your action was not detected.</t>
+	<t id="AV_mine">Leaving a booby-trapped folder</t>
+	<t id="AV_oxy">Changing folder</t>
+	<t id="AV_bigoxy">Changing folder</t>
+	<t id="AV_repurgator">Deleting a file</t>
+	<t id="AV_bomb">Attacking a bomb</t>
+	<t id="AV_paladin">Deleting a file (other than anti-virus)</t>
+	<t id="AV_sysdef">Deleting a CORE, GUARDIAN or CONTROL file</t>
+	<t id="AV_fantassin">Running a virus nearby</t>
+	<t id="AV_tique">Damage inflicted by a virus</t>
+	<t id="AV_inferno">--</t>
+	<t id="AntivirusDamage">::n:: damage</t>
+	<t id="Ejected">[::av::] Aggression detected: you have been disconnected!</t>
+
+	<!-- INGAME LOG -->
+	<t id="Log_Connecting">Connecting...</t>
+	<t id="Log_Cancelled">Operation cancelled.</t>
+	<t id="Log_ConnectedGlobal">Connection established.</t>
+	<t id="Log_Chipset">Initialising chipset ::c::... [::id::.prg] OK!</t>
+	<t id="Log_ConnectedNode">Connection established on [::name::].</t>
+	<t id="Log_FoundValuable">You have stolen a valuable file (::name::)!</t>
+	<t id="Log_Stealth">Stealth action: no anti-virus was alerted.</t>
+	<t id="Log_Scanner">Scanner activated on this system.</t>
+	<t id="Log_GainedMana">You have recovered ::n:: resource points.</t>
+	<t id="Log_GainedLife">You have recovered ::n:: armour points.</t>
+	<t id="Log_GainedTime">Traces erased: you have gained ::n:: extra seconds.</t>
+	<t id="Log_Copied">File copied: ::name:: (slot ::n::/::max::).</t>
+	<t id="Log_Bomb">[BOMB] A Bomb anti-virus detected your action (priming: ::n::/::max::).</t>
+	<t id="Log_BombLast">[BOMB] A Bomb anti-virus detected your action (EXPLOSION IMMINENT).</t>
+	<t id="Log_Shield">::n:: damage absorbed</t>
+	<t id="Log_Death">The file "::name::" has been deleted.</t>
+	<t id="Log_DistantDamage">The file "::name::" took ::n:: damage.</t>
+	<t id="Log_DistantDeath">The file "::name::" took ::n:: damage and has been deleted!</t>
+	<t id="Log_MissionRemaining">Mission objective: ::n:: / ::total::.</t>
+	<t id="Log_MissionComplete">You have completed your mission objective!</t>
+	<t id="Log_CorruptRemain">Files to corrupt: ::n:: remaining.</t>
+	<t id="Log_AutoComplete">Completion: ::list::</t>
+	<t id="Log_OOM">Resources exhausted: connection lost.</t>
+	<t id="Log_ChangedDeck">Loading a new deck: '::name::'... OK</t>
+
+	<t id="Tooltip_Extract">This file can be exploited by clicking it and then choosing the EXTRACT action.</t>
+	<t id="Tooltip_Control">With the right hardware, CONTROL files can be hacked to corrupt this system discreetly.</t>
+	<t id="Tooltip_Core">If you destroy all the CORE files, the system will crash completely.</t>
+	<t id="Tooltip_Guardian">GUARDIAN files protect the system's CORE files from damage.</t>
+	<t id="Tooltip_Life">Armour: ::n::/::total::</t>
+	<t id="Tooltip_Mana">Resources: ::n::/::total::</t>
+	<t id="Tooltip_Combo">Combo points: ::n::/::total::</t>
+	<t id="Tooltip_History">Click to display the latest log messages.</t>
+	<t id="Tooltip_LogFile">This LOG file holds a history of your actions on this system! Delete it to erase your traces, cover your tracks and gain a few precious seconds.</t>
+
+	<!-- EFFECTS -->
+	<t id="E_SkipAction">This file's next attack will be blocked.</t>
+	<t id="E_Shield">All damage taken is reduced by ::n:: points (cumulative effect).</t>
+	<t id="E_CShield">This core is protected by GUARDIAN files, damage reduced by ::n:: points (cumulative effect).</t>
+	<t id="E_Gathered">You have extracted information from this file.</t>
+	<t id="E_Disabled">This anti-virus has been put out of service and will no longer bother you.</t>
+	<t id="E_Immune">All damage taken is blocked.</t>
+	<t id="E_Counter">This anti-virus will inflict damage once ::total:: charges have built up (currently ::n::/::total::)</t>
+	<t id="E_PackMoney">Contains valuable data!</t>
+	<t id="E_PackMana">Contains Resource points.</t>
+	<t id="E_PackLife">Contains Armour points.</t>
+	<t id="E_Revenge">If this anti-virus inflicts damage on you, it will take damage in return (once only).</t>
+	<t id="E_Weaken">The damage inflicted by this anti-virus is divided by ::f::.</t>
+	<t id="E_Encoded">This file's contents are encoded (level ::n::), you will have to decode it first to access it.</t>
+	<t id="E_Exploit">All upcoming damage will be multiplied by ::f::.</t>
+	<t id="E_Copy">This file has been copied to your own terminal.</t>
+	<t id="E_Corrupt">This file has been corrupted: do the same on every file of the same type to obtain "administrator" access rights on this system.</t>
+	<t id="E_Dot">This file will take ::n:: damage at regular intervals.</t>
+	<t id="E_Splash">If this file takes damage that destroys it, every file in the folder will in turn take ::n::% of that damage.</t>
+	<t id="E_Tag">If you inflict damage on this file, every other file on the system carrying a LINK marker will in turn take ::n::% of that damage.</t>
+
+	<!-- VIRUS CUSTOM -->
+	<t id="CustSpy">Spy</t>
+	<t id="CustSpyDesc">Infects the targeted file to spy on all of the system's activity (only works on CORE files).</t>
+	<t id="CustUp">File upload</t>
+	<t id="CustUpDesc">Sends the file supplied for your mission into the current folder.</t>
+	<t id="CustVideo">Final-cut</t>
+	<t id="CustVideoDesc">Analyses all the VIDEO files in the current folder and deletes every part in which the subject is recognisable.</t>
+	<t id="CustRep">Replacement</t>
+	<t id="CustRepDesc">Replaces the contents of the targeted DATA file with the one you copied beforehand.</t>
+	<t id="CustOverwrite">Steamroller</t>
+	<t id="CustOverwriteDesc">Overwrites the contents of every ::ext:: file in the current folder.</t>
+	<t id="CustGame">Game hacker</t>
+	<t id="CustGameDesc">Corrupts the targeted GAME file by altering the values it contains.</t>
+	<t id="CustVirusDesc">Infects the targeted CONTROL file.</t>
+	<t id="CustVExtract">VirAnalysis</t>
+	<t id="CustVExtractDesc">Analyses then recovers part of the source code of the virus infecting the targeted ::ext:: file.</t>
+	<t id="UploadedFile">Uploaded file</t>
+	<t id="NotInfected">This file has not been infected by the ::vname:: virus.</t>
+	<t id="ExtractedVirus">::pct:: % of the ::vname:: virus could be rebuilt from the analysed files.</t>
+	<t id="NeedTvCopy">You must first retrieve a TV programme from the "::from::" databases.</t>
+	<t id="NeedTvProg">This virus only works on DATA files containing TV programmes.</t>
+
+	<!-- NET NODES DESCRIPTIONS -->
+	<t id="NDescLock">This server completely blocks access to ALL the systems directly linked to it.</t>
+	<t id="NDescLockLight">This server blocks access to another system directly linked to it.</t>
+	<t id="NDescAlarm">This server monitors the activity of all the systems linked to it. If one of them crashes or is corrupted, an alert will be triggered.</t>
+
+	<!-- FICHIERS LOGS -->
+	<t id="TraceConnect"><strong>Unauthenticated connection [::name::]</strong></t>
+	<t id="TraceVirus"><strong>VIRUS ALERT (::id::.PRG)!</strong></t>
+	<t id="TraceCD">Opening [::name::]</t>
+	<t id="TraceAccess">Access [::name::]</t>
+	<t id="TraceDelete">Deletion [::name::]</t>
+
+	<!-- TUTORIAUX -->
+	<t id="TutorialTitle">Liaison agent Circe:</t>
+	<t id="TutorialContinue">Continue</t>
+	<t id="NotNow">You can't perform this action right now. You are asked to follow the instructions given by Circe.</t>
+	<t id="TipTitle">Tip</t>
+
+	<!--- TEMP ! -->
+	<t id="YourMission">Objective__</t>
+</lang>
+

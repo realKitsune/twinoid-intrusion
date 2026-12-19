@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intrusion — Aide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/intrusion-a8df8f00.css">
+<link rel="icon" href="favicon.ico">
+</head>
+<body>
+<div id="int-page">
+  <header id="int-header"></header>
+  <div class="int-window">
+    <div class="int-wtitle" id="int-wtitle"></div>
+    <div class="int-wbody" style="display:block">
+
+      <div data-lang="fr">
+      <div class="int-panel int-frame">
+        <h2>Principe</h2>
+        <p>Vous êtes un hacker sous contrat. Chaque mission vous connecte au réseau d'une
+        corporation : une carte de machines reliées entre elles, vue en isométrie.</p>
+        <p>Cliquez sur une machine pour vous y connecter, puis explorez son système de
+        fichiers (les icônes en 3D). Vous lancez des <b>virus</b> depuis la barre du haut :
+        chacun coûte des <b>ressources</b> (barre bleue) et prend un temps d'exécution.</p>
+        <p>Votre <b>armure</b> (barre verte) encaisse les ripostes des anti-virus. À zéro,
+        la connexion est perdue. Le chronomètre en bas à droite limite la mission.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Objectifs</h2>
+        <p>L'objectif est rappelé sous la fenêtre de jeu. Pour <b>planter</b> un système,
+        détruisez tous ses fichiers <b>COEUR</b> — souvent protégés par des fichiers
+        <b>GARDIEN</b> qu'il faut éliminer d'abord.</p>
+        <p>Pour <b>corrompre</b> un système (et en prendre le contrôle sans le détruire),
+        corrompez tous ses fichiers <b>CONTROL</b>.</p>
+        <p>Les fichiers <b>PACK</b> contiennent des ressources ou des données revendables :
+        ciblez-les et utilisez l'extraction. Les fichiers <b>LOG</b> effacés vous rendent
+        du temps ; les mots de passe se cachent dans les documents et les mails.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Commandes</h2>
+        <table class="int-table">
+          <tr><th>Action</th><th>Commande</th></tr>
+          <tr><td>Lancer un virus</td><td>clic sur son icône, puis clic sur le fichier cible</td></tr>
+          <tr><td>Raccourcis virus</td><td>touches <b>1</b> à <b>9</b> et <b>0</b> (modifiables dans les options)</td></tr>
+          <tr><td>Cible suivante / précédente</td><td><b>Tab</b> · <b>Ctrl</b>+<b>←</b>/<b>→</b></td></tr>
+          <tr><td>Effacer la cible</td><td><b>Ctrl</b>+<b>D</b></td></tr>
+          <tr><td>Remonter d'un dossier</td><td><b>Espace</b></td></tr>
+          <tr><td>Défiler la liste des fichiers</td><td>molette · <b>Page↑</b>/<b>Page↓</b></td></tr>
+          <tr><td>Changer de deck (hors connexion)</td><td><b>C</b></td></tr>
+          <tr><td>Annuler l'exécution en cours</td><td><b>Échap</b> (clic sur la barre de progression)</td></tr>
+          <tr><td>Historique / options / abandon</td><td>icône en bas à gauche de l'écran de jeu</td></tr>
+        </table>
+        <p style="margin-top:8px">Le mode <b>1337</b> (activable dans le profil) remplace les
+        clics par une ligne de commande : <code>dmgm fichier.doc</code>, complétion au
+        <b>Tab</b>, historique avec <b>↑</b>/<b>↓</b>, alias définis dans la configuration.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Progression</h2>
+        <p>Une mission réussie rapporte sa <b>prime</b> plus la valeur des données volées, et
+        un point d'expérience. Chaque nouvelle tentative sur la même mission réduit la prime ;
+        au bout de dix essais elle est nulle.</p>
+        <p>Les crédits s'échangent au <b>HackStore</b> contre des virus, des <b>chipsets</b>
+        (un seul équipé à la fois) et des niveaux de <b>BIOS</b> qui accélèrent vos virus.
+        Composez ensuite vos <b>decks</b> (10 virus maximum) : vous en choisissez un au
+        début de chaque connexion.</p>
+      </div>
+
+      <!-- crédits : repris du cadre « Conseil » affiché à droite du jeu -->
+      <div class="int-block tip standalone">
+        <div class="int-block-title">Crédits</div>
+        <div class="int-block-body">
+          <p><b>Code originel :</b> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a>.</p>
+          <p>Tous les éléments graphiques et sonores sont tirés du jeu d'origine et restent
+          la propriété de Motion Twin.</p>
+          <p><b>Portage JavaScript :</b> <a href="https://kitsune.ovh/">Kitsune</a>, avec Claude.</p>
+          <p><b>Code source :</b> <a href="https://github.com/realKitsune/twinoid-intrusion" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+
+      </div>
+      <div data-lang="en">
+      <div class="int-panel int-frame">
+        <h2>How it works</h2>
+        <p>You are a hacker under contract. Each mission connects you to a corporation's
+        network: a map of machines linked together, seen in isometric view.</p>
+        <p>Click a machine to connect to it, then explore its file system (the 3D icons).
+        You launch <b>viruses</b> from the top bar: each costs <b>resources</b> (blue bar)
+        and takes time to run.</p>
+        <p>Your <b>armour</b> (green bar) absorbs the anti-viruses' counter-attacks. At zero,
+        the connection is lost. The timer at the bottom right limits the mission.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Objectives</h2>
+        <p>The objective is repeated under the game window. To <b>crash</b> a system, destroy
+        all its <b>CORE</b> files — often protected by <b>GUARDIAN</b> files that must be
+        eliminated first.</p>
+        <p>To <b>corrupt</b> a system (and take control of it without destroying it), corrupt
+        all its <b>CONTROL</b> files.</p>
+        <p><b>PACK</b> files contain resources or sellable data: target them and use
+        extraction. Deleting <b>LOG</b> files gives you time back; passwords hide in documents
+        and e-mails.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Controls</h2>
+        <table class="int-table">
+          <tr><th>Action</th><th>Control</th></tr>
+          <tr><td>Launch a virus</td><td>click its icon, then click the target file</td></tr>
+          <tr><td>Virus shortcuts</td><td>keys <b>1</b> to <b>9</b> and <b>0</b> (editable in the options)</td></tr>
+          <tr><td>Next / previous target</td><td><b>Tab</b> · <b>Ctrl</b>+<b>←</b>/<b>→</b></td></tr>
+          <tr><td>Clear the target</td><td><b>Ctrl</b>+<b>D</b></td></tr>
+          <tr><td>Go up one folder</td><td><b>Space</b></td></tr>
+          <tr><td>Scroll the file list</td><td>mouse wheel · <b>Page↑</b>/<b>Page↓</b></td></tr>
+          <tr><td>Change deck (when disconnected)</td><td><b>C</b></td></tr>
+          <tr><td>Cancel the current execution</td><td><b>Esc</b> (click on the progress bar)</td></tr>
+          <tr><td>History / options / abort</td><td>icon at the bottom left of the game screen</td></tr>
+        </table>
+        <p style="margin-top:8px">The <b>1337</b> mode (enabled in the profile) replaces clicks
+        with a command line: <code>dmgm file.doc</code>, completion with <b>Tab</b>, history with
+        <b>↑</b>/<b>↓</b>, aliases defined in the configuration.</p>
+      </div>
+
+      <div class="int-panel int-frame">
+        <h2>Progress</h2>
+        <p>A successful mission pays its <b>bounty</b> plus the value of the stolen data, and
+        one experience point. Each new attempt at the same mission lowers the bounty; after
+        ten tries it is nil.</p>
+        <p>Credits are spent at the <b>HackStore</b> on viruses, <b>chipsets</b> (only one
+        equipped at a time) and <b>BIOS</b> levels that speed up your viruses. Then build your
+        <b>decks</b> (10 viruses max): you pick one at the start of every connection.</p>
+      </div>
+
+      <div class="int-block tip standalone">
+        <div class="int-block-title">Credits</div>
+        <div class="int-block-body">
+          <p><b>Original code:</b> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a>.</p>
+          <p>All graphics and sounds come from the original game and remain the property of Motion Twin.</p>
+          <p><b>JavaScript port:</b> <a href="https://kitsune.ovh/">Kitsune</a>, with Claude.</p>
+          <p><b>Source code:</b> <a href="https://github.com/realKitsune/twinoid-intrusion" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+  <footer id="int-footer">
+    <p>Intrusion — <span data-lang="fr">code originel</span><span data-lang="en">original code</span> <a href="https://motion-twin.com" target="_blank" rel="noopener">Motion Twin</a> — <span data-lang="fr">portage par</span><span data-lang="en">port by</span> <a href="https://kitsune.ovh/">Kitsune</a></p>
+  </footer>
+</div>
+<script type="module">
+import { initChrome } from './js-a8df8f00/chrome.js';
+initChrome('help', 'HELP.PRG');
+</script>
+</body>
+</html>

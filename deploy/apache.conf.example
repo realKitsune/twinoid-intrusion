@@ -1,0 +1,42 @@
+# VirtualHost Apache pour intrusion — à copier dans /etc/apache2/sites-available/ puis a2ensite.
+# Modules : a2enmod proxy proxy_http rewrite headers ssl
+# Remplacer jeu.example.com et /chemin/vers/twinoid-intrusion par vos valeurs.
+<VirtualHost *:443>
+    ServerName jeu.example.com
+    DocumentRoot /chemin/vers/twinoid-intrusion/web
+
+    SSLEngine on
+    SSLCertificateFile    /etc/letsencrypt/live/jeu.example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/jeu.example.com/privkey.pem
+
+    # API -> backend Node
+    ProxyPreserveHost On
+    ProxyPass        /api/ http://127.0.0.1:4001/
+    ProxyPassReverse /api/ http://127.0.0.1:4001/
+
+    # Avatars (AVATAR_DIR / AVATAR_URL dans server/.env)
+    Alias /avatars/ /chemin/vers/avatars/
+
+    # URL propres : /page -> page.html, et /page.html redirige vers /page
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/(api|avatars)/
+    RewriteCond %{THE_REQUEST} "^[A-Z]+ /index\.html[ ?]"
+    RewriteRule ^ / [R=301,L]
+    RewriteCond %{REQUEST_URI} !^/(api|avatars)/
+    RewriteCond %{THE_REQUEST} "^[A-Z]+ /([^ ?]+)\.html[ ?]"
+    RewriteRule ^ /%1 [R=301,L]
+    RewriteCond %{REQUEST_URI} !^/(api|avatars)/
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-f
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} !-d
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+    RewriteRule ^(.+)$ $1.html [L]
+
+    <Directory /chemin/vers/twinoid-intrusion/web>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Require all granted
+        <FilesMatch "\.html$">
+            Header set Cache-Control "no-cache, must-revalidate"
+        </FilesMatch>
+    </Directory>
+</VirtualHost>

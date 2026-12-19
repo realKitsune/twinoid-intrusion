@@ -1,0 +1,21 @@
+# secrets / config locale
+.env
+**/.env
+# dépendances
+node_modules
+.chromedeps/
+# caches / environnements Python
+__pycache__/
+*.pyc
+.fontvenv/
+venv/
+.venv/
+# sauvegardes, logs, captures de test
+archives/
+*.log
+shots/
+shot_*.png
+.layout/
+# OS
+.DS_Store
+Thumbs.db
